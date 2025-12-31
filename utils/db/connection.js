@@ -1,15 +1,9 @@
-const Mongoose = require("mongoose");
-const envConstants = require("../config/index");
-
-const dbInit = () => {
-  const { DB_URI, DB_NAME } = envConstants;
-  const URI = DB_URI + DB_NAME;
-  Mongoose.connect(URI, (err) => {
-    if (err) {
-      process.exit(0);
-    }
-    console.log("DB Started");
-  });
+const db = {
+  polls: [], // Array to store polls
 };
 
-module.exports = dbInit;
+const dbInit = () => {
+  console.log("In-memory database initialized");
+};
+
+module.exports = { dbInit, db };

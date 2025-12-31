@@ -1,45 +1,38 @@
-const createRecord = async (model, payload) => {
-  const recordInstance = new model(payload);
-  await recordInstance.save();
+const createRecord = async (inMemoryDB, collectionName, payload) => {
+  inMemoryDB.create(collectionName, payload);
+  return payload;
 };
 
-const findRecord = async (model, query = {}) => {
-  const data = await model.findOne(query);
-  return data;
+const findRecord = async (inMemoryDB, collectionName, query) => {
+  return inMemoryDB.findOne(collectionName, query);
 };
 
-const findAllRecord = async (model, query = {}) => {
-  const data = await model.find(query);
-  return data;
+const findAllRecord = async (inMemoryDB, collectionName, query = {}) => {
+  return inMemoryDB.find(collectionName, query);
 };
 
-const updateRecordByQuery = async (model, query, payload) => {
-  const data = await model.findOneAndUpdate(
-    query,
-    { $set: payload },
-    { new: true }
-  );
-  return data;
+const updateRecordByQuery = async (inMemoryDB, collectionName, query, payload) => {
+  const record = await findRecord(inMemoryDB, collectionName, query);
+  if (record) {
+    Object.assign(record, payload);
+    return record;
+  }
+  return null;
 };
 
-const pushAttributeInRecord = async (model, query, payload) => {
-  const data = await model.findOneAndUpdate(
-    query,
-    { $push: payload },
-    { new: true }
-  );
-  return data;
-};
-
-const deleteRecord = async (model, query) => {
-  await model.deleteOne(query);
+const deleteRecord = async (inMemoryDB, collectionName, query) => {
+  const index = inMemoryDB.find(collectionName, query).findIndex((item) => Object.keys(query).every((key) => item[key] === query[key]));
+  if (index !== -1) {
+    inMemoryDB.delete(collectionName, query);
+    return true;
+  }
+  return false;
 };
 
 module.exports = {
   createRecord,
+  findRecord,
+  findAllRecord,
   updateRecordByQuery,
   deleteRecord,
-  pushAttributeInRecord,
-  findAllRecord,
-  findRecord,
 };

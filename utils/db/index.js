@@ -1,4 +1,4 @@
-const dbInit = require("./connection");
+const { dbInit } = require("./connection");
 const handlers = require("./dbWrapper");
 
 module.exports = {

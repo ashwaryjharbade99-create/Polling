@@ -1,34 +1,30 @@
 const dbHandlers = require("./dbHandler");
+const inMemoryDB = require("./inMemoryDB");
 
-const save = (model, data) => {
-  return dbHandlers.createRecord(model, data);
+const save = (collectionName, data) => {
+  return dbHandlers.createRecord(inMemoryDB, collectionName, data);
 };
 
-const find = (model, query) => {
-  return dbHandlers.findRecord(model, query);
+const find = (collectionName, query) => {
+  return dbHandlers.findRecord(inMemoryDB, collectionName, query);
 };
 
-const findAll = (mode, query) => {
-  return dbHandlers.findAllRecord(mode, query);
+const findAll = (collectionName, query) => {
+  return dbHandlers.findAllRecord(inMemoryDB, collectionName, query);
 };
 
-const update = (model, query, data) => {
-  return dbHandlers.updateRecordByQuery(model, query, data);
+const update = (collectionName, query, data) => {
+  return dbHandlers.updateRecordByQuery(inMemoryDB, collectionName, query, data);
 };
 
-const push = (model, query, data) => {
-  return dbHandlers.pushAttributeInRecord(model, query, data);
-};
-
-const remove = (model, query) => {
-  return dbHandlers.deleteRecord(model, query);
+const remove = (collectionName, query) => {
+  return dbHandlers.deleteRecord(inMemoryDB, collectionName, query);
 };
 
 module.exports = {
   save,
-  remove,
-  update,
   find,
   findAll,
-  push,
+  update,
+  remove,
 };
