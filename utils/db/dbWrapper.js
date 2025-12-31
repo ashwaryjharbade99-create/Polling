@@ -21,10 +21,15 @@ const remove = (collectionName, query) => {
   return dbHandlers.deleteRecord(inMemoryDB, collectionName, query);
 };
 
+const clear = (collectionName) => {
+  dbHandlers.clearRecord(inMemoryDB, collectionName);
+}
+
 module.exports = {
   save,
   find,
   findAll,
   update,
   remove,
+  clear
 };

@@ -29,10 +29,15 @@ const deleteRecord = async (inMemoryDB, collectionName, query) => {
   return false;
 };
 
+const clearRecord = (inMemoryDB, collectionName) => {
+  inMemoryDB.data[collectionName] = [];
+};
+
 module.exports = {
   createRecord,
   findRecord,
   findAllRecord,
   updateRecordByQuery,
   deleteRecord,
+  clearRecord
 };
