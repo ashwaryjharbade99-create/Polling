@@ -1,45 +1,32 @@
 {
   "polls": [
     {
-      "pollId": "poll_1",
-      "statement": "What is your favorite programming language?",
+      "pollId": "SZCo9fbnBfQzpUEygUyZC",
+      "statement": "Q?",
       "refImage": null,
       "options": [
         {
-          "optionId": "opt1",
-          "optionValue": "JavaScript",
-          "optionVotes": 10
+          "optionId": "J-FCBpHjoi_SkNq7swYKE",
+          "optionValue": "A",
+          "optionVotes": 0
         },
         {
-          "optionId": "opt2",
-          "optionValue": "Python",
-          "optionVotes": 15
-        },
-        {
-          "optionId": "opt3",
-          "optionValue": "Java",
-          "optionVotes": 5
+          "optionId": "qQR4NRKAljnj_-vdHIyGe",
+          "optionValue": "B",
+          "optionVotes": 0
         }
       ],
-      "voters": [
-        {
-          "voterId": "user1",
-          "optionValue": "JavaScript",
-          "email": "user1@example.com",
-          "ipAddress": "1000:2000:3000:4000",
-          "timestamp": "2024-01-01T10:00:00Z"
-        }
-      ],
+      "totalVotes": 0,
+      "pollType": "Private",
+      "voters": [],
       "restrictedTo": [],
-      "totalVotes": 30,
-      "pollType": "Public",
-      "pollTitle": "abcd",
-      "email": "user1@example.com",
+      "email": "creator@test.com",
+      "pollTitle": "ABCD",
       "isActive": true,
       "isAnonymous": false,
       "isMultipleVotesAllowed": false,
-      "createdAt": "2024-01-01T09:00:00Z",
-      "updatedAt": "2024-01-01T11:00:00Z"
+      "createdAt": "2025-12-31T20:14:23.415Z",
+      "updatedAt": "2025-12-31T20:14:23.415Z"
     }
   ]
 }
