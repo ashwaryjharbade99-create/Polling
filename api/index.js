@@ -103,7 +103,7 @@ const api = (server) => {
   });
 
   // Default route
-  server.all("*", (req, res) => {
+  server.use((req, res) => {
     const code = httpConstants.bad_request;
     res.status(code).json(apiResponse(code, "Resource does not exist"));
   });

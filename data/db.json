@@ -1,0 +1,45 @@
+{
+  "polls": [
+    {
+      "pollId": "poll_1",
+      "statement": "What is your favorite programming language?",
+      "refImage": null,
+      "options": [
+        {
+          "optionId": "opt1",
+          "optionValue": "JavaScript",
+          "optionVotes": 10
+        },
+        {
+          "optionId": "opt2",
+          "optionValue": "Python",
+          "optionVotes": 15
+        },
+        {
+          "optionId": "opt3",
+          "optionValue": "Java",
+          "optionVotes": 5
+        }
+      ],
+      "voters": [
+        {
+          "voterId": "user1",
+          "optionValue": "JavaScript",
+          "email": "user1@example.com",
+          "ipAddress": "1000:2000:3000:4000",
+          "timestamp": "2024-01-01T10:00:00Z"
+        }
+      ],
+      "restrictedTo": [],
+      "totalVotes": 30,
+      "pollType": "Public",
+      "pollTitle": "abcd",
+      "email": "user1@example.com",
+      "isActive": true,
+      "isAnonymous": false,
+      "isMultipleVotesAllowed": false,
+      "createdAt": "2024-01-01T09:00:00Z",
+      "updatedAt": "2024-01-01T11:00:00Z"
+    }
+  ]
+}
